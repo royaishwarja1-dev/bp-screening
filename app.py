@@ -15,9 +15,9 @@ bottom = st. number_input ("What is the bottom Blood Pressure ", min_value = 0, 
 if st.button("Check"):
     if name == "":
         st.error("Please enter a name")
-    elif top == 0:
-        st.error("Please enter a valid numbe for top BP")
-    elif bottom == 0:
+    elif top == "":
+        st.error("Please enter a valid number for top BP")
+    elif bottom == "":
         st.error ("Please enter a valid number for bottom BP")
     else:
         if top > 180 or bottom > 120:
@@ -54,7 +54,7 @@ if st.button("Show counts"):
                 severe = severe + 1
             elif parts[-1] == "Stage 2 High":
                 stage2 = stage2 + 1
-            elif parts[-1] == "Stage 2 High":
+            elif parts[-1] == "Stage 1 High":
                 stage1 = stage1 + 1
             elif parts[-1] == "Elevated":
                 elevated = elevated + 1
@@ -65,5 +65,6 @@ if st.button("Show counts"):
     st.write (f"Stage 2 High BP:", stage2)
     st.write (f"Stage 1 High BP:", stage1)
     st.write (f"Elevated BP:", elevated)
+    st.write (f"Normal BP:", normal)
     st.write (f"Low BP:", low)
 
