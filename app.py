@@ -15,9 +15,9 @@ bottom = st. number_input ("What is the bottom Blood Pressure ", min_value = 0, 
 if st.button("Check"):
     if name == "":
         st.error("Please enter a name")
-    elif top == "":
+    elif top is None or top == 0:
         st.error("Please enter a valid number for top BP")
-    elif bottom == "":
+    elif bottom is None or bottom == 0:
         st.error ("Please enter a valid number for bottom BP")
     else:
         if top > 180 or bottom > 120:
